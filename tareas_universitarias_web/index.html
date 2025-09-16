@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestor de Tareas - Universidad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Gestor de Tareas</h1>
+    <p class="subtitle">Organiza tus entregas, archivos y fechas de entrega</p>
+  </header>
+
+  <main class="container">
+    <section class="form-card">
+      <h2>Añadir tarea</h2>
+      <form id="task-form">
+        <div class="row">
+          <label>Curso
+            <input type="text" id="course" placeholder="Ej: Algoritmos" required>
+          </label>
+          <label>Nombre de la tarea
+            <input type="text" id="title" placeholder="Ej: Taller 3" required>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Fecha de entrega
+            <input type="date" id="dueDate" required>
+          </label>
+          <label>Prioridad
+            <select id="priority">
+              <option value="baja">Baja</option>
+              <option value="media" selected>Media</option>
+              <option value="alta">Alta</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Descripción
+          <textarea id="description" rows="3" placeholder="Notas, enunciado, instrucciones..."></textarea>
+        </label>
+
+        <label class="file-label">Adjuntar archivo
+          <input type="file" id="attachment" accept="*/*">
+        </label>
+
+        <div class="actions">
+          <button type="submit">Guardar tarea</button>
+          <button type="button" id="clear-all" class="danger">Borrar todo</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-card">
+      <div class="list-header">
+        <h2>Mis tareas</h2>
+        <div class="filters">
+          <input type="text" id="filter-course" placeholder="Filtrar por curso">
+          <select id="filter-status">
+            <option value="all">Todas</option>
+            <option value="pending">Pendientes</option>
+            <option value="done">Completadas</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="tasks-list" class="tasks"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">Guarda localmente en tu navegador • Hecho para uso universitario</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
